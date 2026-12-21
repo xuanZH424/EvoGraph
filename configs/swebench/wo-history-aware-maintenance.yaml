@@ -1,0 +1,20 @@
+benchmark: swebench
+runtime: ../evograph-runtime.yaml
+skill_bank: ../../jobs/initialization/skill-bank
+concurrency: 10
+solver_timeout_sec: 3600
+verifier_timeout_sec: 1200
+method_config:
+  method:
+    variant: full
+    maintenance_enabled: false
+    retrieval:
+      anchor_top_n: 3
+      active_top_k: 3
+    routing:
+      max_selected_nodes: 5
+    consolidation:
+      enabled: false
+      interval: 100
+  execution:
+    skill_edit_timeout_sec: 2400

@@ -1,0 +1,31 @@
+name: EvoGraph
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v8.1.0
+      - name: Install runtime and CI dependencies
+        run: uv sync --locked --no-dev --group evograph-ci
+      - name: Check code and formatting
+        run: |
+          uv run --no-sync ruff check src/evograph tests/unit/evograph tests/integration/evograph
+          uv run --no-sync ruff format --check src/evograph tests/unit/evograph tests/integration/evograph
+      - name: Check types
+        run: uv run --no-sync ty check src/evograph
+      - name: Run EvoGraph unit tests
+        run: uv run --no-sync pytest tests/unit/evograph

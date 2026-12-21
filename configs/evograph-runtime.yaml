@@ -1,0 +1,37 @@
+embedding:
+  endpoint: ${EMBEDDING_BASE_URL}
+  model: your-embedding-model
+  api_key: ${EMBEDDING_API_KEY}
+router:
+  timeout_sec: 600
+model:
+  base_url: ${ANTHROPIC_BASE_URL}
+  model: your-agent-model
+  api_key: ${ANTHROPIC_API_KEY}
+  dummy_key: null
+  reasoning_effort: high
+installation:
+  source: npm
+  version: 2.1.229
+  executable_path: /opt/evograph/claude/2.1.229/claude
+  timeout_sec: 600
+network:
+  mode: bridge
+  subnet_pool: 172.28.0.0/16
+  subnet_prefix: 28
+  host_gateway_name: host.docker.internal
+  host_gateway_address: host-gateway
+  published_ports: []
+solver_group: evograph
+solver_home: /home/evograph
+solver_timeout_sec: 3600
+isolation:
+  agent_user: evograph
+  agent_uid: 10001
+  dependencies:
+    pypi: []
+    npm: []
+    protected_packages: []
+extraction:
+  timeout_sec: 2400
+editing: {}

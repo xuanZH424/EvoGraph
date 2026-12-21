@@ -1,0 +1,366 @@
+{
+  "$defs": {
+    "ContentRange": {
+      "additionalProperties": false,
+      "properties": {
+        "unit": {
+          "enum": [
+            "lines",
+            "characters"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "minimum": 0,
+          "title": "End",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "unit",
+        "start",
+        "end"
+      ],
+      "title": "ContentRange",
+      "type": "object"
+    },
+    "EvidenceRef": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:@+-]*$",
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "artifact_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:@+-]*$",
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "content_digest": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Content Digest"
+        },
+        "kind": {
+          "enum": [
+            "task",
+            "trajectory",
+            "source",
+            "test_report",
+            "retrospective",
+            "execution"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "locator": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TaskLocator"
+            },
+            {
+              "$ref": "#/$defs/TrajectoryLocator"
+            },
+            {
+              "$ref": "#/$defs/SourceLocator"
+            },
+            {
+              "$ref": "#/$defs/TestReportLocator"
+            },
+            {
+              "$ref": "#/$defs/RetrospectiveLocator"
+            },
+            {
+              "$ref": "#/$defs/ExecutionLocator"
+            }
+          ],
+          "title": "Locator"
+        },
+        "supports": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Supports",
+          "type": "array"
+        },
+        "availability": {
+          "enum": [
+            "complete",
+            "truncated",
+            "missing"
+          ],
+          "title": "Availability",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "artifact_id",
+        "content_digest",
+        "kind",
+        "locator",
+        "supports",
+        "availability"
+      ],
+      "title": "EvidenceRef",
+      "type": "object"
+    },
+    "ExecutionLocator": {
+      "additionalProperties": false,
+      "properties": {
+        "session_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:@+-]*$",
+          "title": "Session Id",
+          "type": "string"
+        },
+        "phase": {
+          "const": "solve",
+          "title": "Phase",
+          "type": "string"
+        }
+      },
+      "required": [
+        "session_id",
+        "phase"
+      ],
+      "title": "ExecutionLocator",
+      "type": "object"
+    },
+    "LineRange": {
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "minimum": 1,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "minimum": 1,
+          "title": "End",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "title": "LineRange",
+      "type": "object"
+    },
+    "RetrospectiveLocator": {
+      "additionalProperties": false,
+      "properties": {
+        "history_artifact_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:@+-]*$",
+          "title": "History Artifact Id",
+          "type": "string"
+        },
+        "authorized_revision_pair": {
+          "$ref": "#/$defs/RevisionPair"
+        },
+        "revision": {
+          "minLength": 1,
+          "title": "Revision",
+          "type": "string"
+        },
+        "repo_relative_path": {
+          "format": "path",
+          "title": "Repo Relative Path",
+          "type": "string"
+        },
+        "blob_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Blob Digest",
+          "type": "string"
+        },
+        "line_range": {
+          "$ref": "#/$defs/LineRange"
+        }
+      },
+      "required": [
+        "history_artifact_id",
+        "authorized_revision_pair",
+        "revision",
+        "repo_relative_path",
+        "blob_digest",
+        "line_range"
+      ],
+      "title": "RetrospectiveLocator",
+      "type": "object"
+    },
+    "RevisionPair": {
+      "additionalProperties": false,
+      "properties": {
+        "before": {
+          "minLength": 1,
+          "title": "Before",
+          "type": "string"
+        },
+        "after": {
+          "minLength": 1,
+          "title": "After",
+          "type": "string"
+        }
+      },
+      "required": [
+        "before",
+        "after"
+      ],
+      "title": "RevisionPair",
+      "type": "object"
+    },
+    "SourceLocator": {
+      "additionalProperties": false,
+      "properties": {
+        "repo_relative_path": {
+          "format": "path",
+          "title": "Repo Relative Path",
+          "type": "string"
+        },
+        "observation_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:@+-]*$",
+          "title": "Observation Id",
+          "type": "string"
+        },
+        "blob_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Blob Digest",
+          "type": "string"
+        },
+        "line_range": {
+          "$ref": "#/$defs/LineRange"
+        }
+      },
+      "required": [
+        "repo_relative_path",
+        "observation_id",
+        "blob_digest",
+        "line_range"
+      ],
+      "title": "SourceLocator",
+      "type": "object"
+    },
+    "TaskLocator": {
+      "additionalProperties": false,
+      "properties": {
+        "clause_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:@+-]*$",
+          "title": "Clause Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "clause_id"
+      ],
+      "title": "TaskLocator",
+      "type": "object"
+    },
+    "TestReportLocator": {
+      "additionalProperties": false,
+      "properties": {
+        "finding_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:@+-]*$",
+          "title": "Finding Id",
+          "type": "string"
+        },
+        "section_pointer": {
+          "minLength": 1,
+          "title": "Section Pointer",
+          "type": "string"
+        }
+      },
+      "required": [
+        "finding_id",
+        "section_pointer"
+      ],
+      "title": "TestReportLocator",
+      "type": "object"
+    },
+    "TrajectoryLocator": {
+      "additionalProperties": false,
+      "properties": {
+        "solve_session_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:@+-]*$",
+          "title": "Solve Session Id",
+          "type": "string"
+        },
+        "step_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:@+-]*$",
+          "title": "Step Id",
+          "type": "string"
+        },
+        "tool_call_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:@+-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tool Call Id"
+        },
+        "content_range": {
+          "$ref": "#/$defs/ContentRange"
+        }
+      },
+      "required": [
+        "solve_session_id",
+        "step_id",
+        "content_range"
+      ],
+      "title": "TrajectoryLocator",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1",
+      "default": "1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "inventory_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:@+-]*$",
+      "title": "Inventory Id",
+      "type": "string"
+    },
+    "artifact_manifest_digest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Artifact Manifest Digest",
+      "type": "string"
+    },
+    "references": {
+      "items": {
+        "$ref": "#/$defs/EvidenceRef"
+      },
+      "title": "References",
+      "type": "array"
+    }
+  },
+  "required": [
+    "inventory_id",
+    "artifact_manifest_digest",
+    "references"
+  ],
+  "title": "EvidenceInventory",
+  "type": "object"
+}
